@@ -73,3 +73,18 @@ Image sizes.
 Image configuration.
 
 Image history and layers.
+
+
+Concepts Learned
+
+Host ports versus container ports.
+
+Port publishing with Podman.
+
+Linux firewall configuration.
+
+HTTP application testing.
+
+Rootless versus rootful container management.
+
+Port-binding errors.
