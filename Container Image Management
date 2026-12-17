@@ -1,0 +1,75 @@
+Lab 2 – Container Image Management
+
+Objectives
+
+Search for container images.
+
+Pull images from a container registry.
+
+List downloaded images.
+
+Inspect image configurations.
+
+Understand image layers.
+
+Remove images from local storage.
+
+Commands Practiced
+
+Search for an Apache image:
+
+podman search httpd
+
+Pull Nginx:
+
+podman pull nginx
+
+Pull Apache:
+
+podman pull httpd
+
+List downloaded images:
+
+podman images
+
+Inspect an image:
+
+podman image inspect nginx
+
+Display image history:
+
+podman history httpd
+
+Remove an image:
+
+podman rmi nginx
+
+Concepts Learned
+
+Container registries and image repositories.
+
+Image names, tags, and image IDs.
+
+Image metadata and configuration.
+
+Container image layers.
+
+The difference between an image and a container.
+
+Removing images from local storage.
+
+Practical Result
+
+Downloaded and inspected Nginx and Apache images.
+
+Observed image information, including:
+
+Repository and image tags.
+
+Image IDs.
+
+Image sizes.
+
+Image configuration.
+
+Image history and layers.
