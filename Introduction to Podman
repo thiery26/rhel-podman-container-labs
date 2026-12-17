@@ -1,0 +1,53 @@
+Lab 1 – Introduction to Podman
+
+Objectives
+
+Verify Podman installation.
+
+Understand the Podman environment.
+
+Identify the installed version.
+
+Understand rootless container management.
+
+Examine the container and image environment.
+
+Identify the role of SELinux.
+
+Commands Practiced
+
+Check Podman version:
+
+podman --version
+
+Display Podman information:
+
+podman info
+
+Display available commands:
+
+podman --help
+
+List containers:
+
+podman ps
+
+List all containers, including stopped containers:
+
+podman ps -a
+
+List local images:
+
+podman images
+
+Concepts Learned
+
+What containers are and how they differ from virtual machines.
+
+How Podman manages containers and images.
+
+Rootless container execution.
+
+Basic Podman command structure.
+
+The role of SELinux in RHEL security.
