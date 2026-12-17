@@ -1,0 +1,140 @@
+Lab 4 – Container Port Management and Troubleshooting
+
+Objectives
+
+Deploy Apache using Podman.
+
+Map host ports to container ports.
+
+Configure firewalld.
+
+Test applications using curl.
+
+Run Nginx and Apache simultaneously.
+
+Identify and troubleshoot port conflicts.
+
+Understand rootless versus rootful Podman.
+
+1. Run Apache using rootful Podman
+
+sudo podman run -d \
+  --name apache1 \
+  -p 8082:80 \
+  httpd
+
+2. Verify the Apache container
+
+sudo podman ps -a
+
+Observed:
+
+apache1
+0.0.0.0:8082->80/tcp
+
+3. Configure the firewall
+
+Allow Apache traffic through firewalld:
+
+sudo firewall-cmd --permanent --add-port=8082/tcp
+
+Reload firewall configuration:
+
+sudo firewall-cmd --reload
+
+Verify allowed ports:
+
+sudo firewall-cmd --list-ports
+
+Observed:
+
+8080/tcp 8082/tcp
+
+4. Test Apache
+
+curl http://localhost:8082
+
+Expected response:
+
+It works!
+
+5. Test Nginx
+
+curl http://localhost:8080
+
+Verified the Nginx welcome page.
+
+6. Run both applications simultaneously
+
+Application
+
+Container
+
+Host Port
+
+Container Port
+
+Nginx
+
+web1
+
+8080
+
+80
+
+Apache
+
+apache1
+
+8082
+
+80
+
+Both web servers successfully responded to local HTTP requests.
+
+7. Understand rootless and rootful Podman
+
+Rootless:
+
+podman ps
+podman images
+
+Rootful:
+
+sudo podman ps
+sudo podman images
+
+Learned that rootless and rootful Podman maintain separate container and image storage environments.
+
+Rootless Podman runs under a regular Linux user, while rootful Podman runs with administrator privileges.
+
+8. Troubleshoot a host-port conflict
+
+Attempted to run another Apache container using host port 8080:
+
+sudo podman run -d \
+  --name conflict-test \
+  -p 8080:80 \
+  httpd
+
+Received:
+
+Error: cannot listen on the TCP port:
+listen tcp4 :8080:
+bind: address already in use
+
+9. Investigate and resolve the conflict
+
+Checked all rootful containers:
+
+sudo podman ps -a
+
+Identified that Nginx was already using host port 8080.
+
+The test container was created but could not start because the host port was occupied.
+
+Removed the failed test container:
+
+sudo podman rm -f conflict-test
+
+This resolved the failed test-container cleanup.
