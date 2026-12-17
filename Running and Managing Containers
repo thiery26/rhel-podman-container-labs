@@ -1,0 +1,122 @@
+Lab 3 – Running and Managing Containers
+
+Objectives
+
+Run containers using Podman.
+
+Deploy Nginx and Apache.
+
+Understand detached and interactive container modes.
+
+Publish container ports.
+
+Inspect running containers.
+
+View container logs.
+
+Manage container lifecycle.
+
+Practice custom container images and bind mounts.
+
+1. Run an Nginx container
+
+podman run -d --name web-server -p 8080:80 nginx
+
+Explanation:
+
+run: Creates and starts a container.
+
+-d: Runs in detached mode.
+
+--name: Assigns a container name.
+
+-p: Publishes a host port to a container port.
+
+nginx: Specifies the container image.
+
+2. Run an Apache container
+
+podman run -d --name web-server1 -p 8081:80 httpd
+
+3. Run an interactive Red Hat UBI container
+
+podman run -it --rm registry.access.redhat.com/ubi10/ubi /bin/bash
+
+Inside the container:
+
+whoami
+
+This demonstrated interactive container access and the container's execution environment.
+
+4. Inspect container status
+
+podman ps
+
+podman ps -a
+
+5. Inspect container configuration
+
+podman inspect web-server
+
+6. View container logs
+
+podman logs web-server1
+
+7. Inspect published ports
+
+podman port web-server
+
+8. Container lifecycle management
+
+Commands practiced:
+
+podman stop web-server
+podman start web-server
+podman restart web-server
+podman rm web-server
+
+Additional container management:
+
+podman rm -f web-server
+podman images
+podman rmi IMAGE_NAME
+
+9. Custom image and bind-mount practice
+
+Worked with a locally built image named:
+
+localhost/web-image:latest
+
+Ran an Apache-based container with a bind mount:
+
+podman run -d \
+  --name jordan_web \
+  -p 8080:80 \
+  -v /opt/file.txt:/opt/file1.txt \
+  localhost/web-image:latest
+
+This demonstrated:
+
+Using a locally available container image.
+
+Mapping a host file into a container.
+
+Publishing a web server port.
+
+Running an Apache container in detached mode.
+
+Concepts Learned
+
+Detached versus interactive execution.
+
+Container lifecycle management.
+
+Container inspection and logging.
+
+Port publishing.
+
+Container image reuse.
+
+Bind mounts and host-to-container file access.
+
+Running applications inside containers.
