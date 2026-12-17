@@ -51,3 +51,47 @@ SELinux enabled
 Shell
 
 Bash
+
+
+
+
+
+
+
+Skills Developed
+
+Through these four labs, I practiced:
+
+Linux command-line administration.
+
+Red Hat Enterprise Linux.
+
+Podman container management.
+
+Container image management.
+
+Nginx and Apache deployment.
+
+Container lifecycle operations.
+
+Rootless and rootful container execution.
+
+Port mapping and networking.
+
+firewalld configuration.
+
+HTTP troubleshooting with curl.
+
+Container logs and inspection.
+
+Bind mounts.
+
+Basic SELinux awareness.
+
+Troubleshooting container port conflicts.
+
+Project Learning Outcome
+
+These exercises helped me understand how to deploy, inspect, manage, and troubleshoot Linux containers using Podman.
+
+I also gained practical experience understanding how container networking, host ports, firewall rules, and Linux user privileges work together when running containerized web applications.
